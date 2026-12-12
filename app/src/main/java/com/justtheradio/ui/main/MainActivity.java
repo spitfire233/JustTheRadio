@@ -221,18 +221,18 @@ public class MainActivity extends AppCompatActivity {
         radioViewModel.getFavouriteUUIDs().observe(this, f -> refreshHeart.run());
     }
     /**
-     * Executed when the activity is stopped.
+     * Executed when the activity is destroyed.
      * Disconnects from the {@link PlayerSessionService} and relases all utilized resources
      * to avoid memory leaks.
      */
     @Override
-    protected void onStop() {
+    protected void onDestroy() {
         if (future != null) {
             MediaController.releaseFuture(future);
             future = null;
         }
         playerView.setPlayer(null);
         radioViewModel.clear();
-        super.onStop();
+        super.onDestroy();
     }
 }
