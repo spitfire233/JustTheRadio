@@ -45,7 +45,7 @@ public class PlayerSessionService extends MediaSessionService {
     /**
      * {@code true} if playback has been paused since the last time it was started.
      */
-    boolean pausedSinceLastPlay = false;
+    private boolean pausedSinceLastPlay = false;
     /**
      * Creates the {@link OkHttpClient} network client, the {@link ExoPlayer} player
      * and the {@link MediaSession}.
@@ -72,7 +72,7 @@ public class PlayerSessionService extends MediaSessionService {
         OkHttpClient streamClient = new OkHttpClient.Builder()
                 .dns(SafeDns.getDNS()) // Use custom DNS rules
                 .addNetworkInterceptor(new StreamInterceptor()) // Use custom network interceptor
-                .followSslRedirects(false) // Do not follo SSL redirects
+                .followSslRedirects(false) // Do not follow SSL redirects
                 .connectTimeout(OKHTTP_CONNECTION_TIMEOUT, TimeUnit.SECONDS)
                 .readTimeout(OKHTTP_READ_TIMEOUT, TimeUnit.SECONDS)
                 .build();
@@ -99,6 +99,11 @@ public class PlayerSessionService extends MediaSessionService {
             public void onPlayWhenReadyChanged(boolean playWhenReady, int reason) {
                 if (!playWhenReady)
                     pausedSinceLastPlay = true;
+            }
+            @Override
+            public void onMediaItemTransition(@Nullable MediaItem mediaItem, int reason) {
+                // A new item starts from the live point anyway
+                pausedSinceLastPlay = false;
             }
         });
 
