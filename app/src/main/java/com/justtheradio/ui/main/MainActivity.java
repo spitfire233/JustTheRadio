@@ -88,7 +88,7 @@ public class MainActivity extends AppCompatActivity {
         ).get(RadioViewModel.class);
 
         setupUi();
-        observeViewModels();
+        setupViewModelsObservers();
     }
 
     /**
@@ -227,7 +227,7 @@ public class MainActivity extends AppCompatActivity {
      * the view models.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private void observeViewModels() {
+    private void setupViewModelsObservers() {
         // Setup observer for the currently selected radio station
         playerViewModel.getSelectedRadioStation().observe(this, station -> {
             // Show the name of the station currently playing
