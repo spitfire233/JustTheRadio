@@ -138,22 +138,20 @@ public class SearchFragment extends Fragment {
     private void setupReactiveElements() {
         // Set up the search bar
         editText.setOnEditorActionListener((textView, actionID, keyEvent) -> {
-            // Check if the action from the keyboard is a search action
-            boolean isSearchAction = actionID == EditorInfo.IME_ACTION_SEARCH;
-            // Check if the key pressed is the enter key
-            boolean isEnterPressed =
-                    keyEvent != null
-                            && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER
-                            && keyEvent.getAction() == KeyEvent.ACTION_DOWN;
-            // The user has finished inputting the query and presses enter
-            if (isSearchAction || isEnterPressed) {
+            // Check if the event comes from the enter key
+            boolean isEnterKey =
+                    keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER;
+            // Check if the event is a search request, either from the enter key or the keyboard
+            boolean isSearchEvent = isEnterKey || actionID == EditorInfo.IME_ACTION_SEARCH;
+            // The enter key calls this listener both when pressed and when released,
+            // so only the press triggers the search
+            if (isSearchEvent && (keyEvent == null || keyEvent.getAction() == KeyEvent.ACTION_DOWN)) {
                 // Set the query to trigger the search and reset the screen position to the top
                 String query = textView.getText() == null ? "" : textView.getText().toString();
                 radioViewModel.setQuery(query);
                 shouldScrollOnTop = true;
-                return true; // The event has been handled
             }
-            return false; // The event wasn't handled because it isn't a search action
+            return isSearchEvent; // Search events are handled, including the release of the key
         });
 
         // Set up the list item adapter to show the results retrieved from the API and/or from
