@@ -3,7 +3,7 @@ name: Build and release APK
 on: 
   push:
     branches: ["main"]
-    tags: ["ver*"]
+    tags: ["v*"]
 
 permissions:
   contents: read
@@ -161,9 +161,9 @@ jobs:
       - name: Rename APK
         run: |
           VERSION="${GITHUB_REF_NAME#ver}"
-          mv app-release.apk "JustTheRadio v.${VERSION}.apk"
+          mv app-release.apk "JustTheRadio ${VERSION}.apk"
       
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" JustTheRadio v.${VERSION}.apk --repo "$GITHUB_REPOSITORY" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" JustTheRadio ${VERSION}.apk --repo "$GITHUB_REPOSITORY" --generate-notes
