@@ -72,7 +72,7 @@ public class PlayerSessionService extends MediaSessionService {
         OkHttpClient streamClient = new OkHttpClient.Builder()
                 .dns(SafeDns.getDNS()) // Use custom DNS rules
                 .addNetworkInterceptor(new StreamInterceptor()) // Use custom network interceptor
-                .followSslRedirects(false) // Do not follow SSL redirects
+                .followSslRedirects(true) // Follow SSL redirects
                 .connectTimeout(OKHTTP_CONNECTION_TIMEOUT, TimeUnit.SECONDS)
                 .readTimeout(OKHTTP_READ_TIMEOUT, TimeUnit.SECONDS)
                 .build();
