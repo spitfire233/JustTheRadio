@@ -16,3 +16,8 @@ A simple Android application for listening to radio broadcasts.
 
 ## Installation
 To install the App, download the latest APK from the release page or compile the project from source!
+
+## License
+This repository is released under the GNU General Public License v3.
+This is free software.  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+APPLICABLE LAW.
