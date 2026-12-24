@@ -92,7 +92,6 @@ public interface RadioDAO {
     default void clearDatabase() {
         clearCache();
         clearKey();
-        clearFavourites();
         resetPrimaryKeys();
     }
     /**
