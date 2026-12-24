@@ -53,7 +53,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.TimeoutException;
 
-/** UI behaviour tests of {@link SearchFragment}. */
+/** UI behavior tests of {@link SearchFragment}. */
 @RunWith(AndroidJUnit4.class)
 public class SearchFragmentBehaviourTest {
     /** Replaces the ViewModels of the fragment's host activity with test instances. */
@@ -72,7 +72,7 @@ public class SearchFragmentBehaviourTest {
     /** While loading, the progress indicator replaces the list. */
     @Test
     public void loading_showsProgress() {
-        try (FragmentScenario<SearchFragment> scenario = launch(SearchFragment.class)) {
+        try (FragmentScenario<SearchFragment> ignored = launch(SearchFragment.class)) {
             post(Collections.emptyList(), LoadState.Loading.INSTANCE);
 
             await(() -> onView(withId(R.id.search_fragment_recycler_view))
@@ -84,7 +84,7 @@ public class SearchFragmentBehaviourTest {
     /** The loaded stations are listed and the progress indicator is hidden. */
     @Test
     public void results_areListed() {
-        try (FragmentScenario<SearchFragment> scenario = launch(SearchFragment.class)) {
+        try (FragmentScenario<SearchFragment> ignored = launch(SearchFragment.class)) {
             post(Collections.singletonList(station("Radio Uno")), loaded());
 
             await(() -> onView(withText("Radio Uno")).check(matches(isDisplayed())));
@@ -95,7 +95,7 @@ public class SearchFragmentBehaviourTest {
     /** A loading error is reported with a toast. */
     @Test
     public void loadingError_showsToast() throws TimeoutException {
-        try (FragmentScenario<SearchFragment> scenario = launch(SearchFragment.class)) {
+        try (FragmentScenario<SearchFragment> ignored = launch(SearchFragment.class)) {
             expectToast("Server unreachable", () -> post(Collections.emptyList(),
                     new LoadState.Error(new Exception("Server unreachable"))));
         }
@@ -103,7 +103,7 @@ public class SearchFragmentBehaviourTest {
     /** Typing without submitting does not start a search. */
     @Test
     public void typing_doesNotSearch() {
-        try (FragmentScenario<SearchFragment> scenario = launch(SearchFragment.class)) {
+        try (FragmentScenario<SearchFragment> ignored = launch(SearchFragment.class)) {
             onView(withId(R.id.search_edit_text)).perform(typeText("jazz"), closeSoftKeyboard());
 
             verify(viewModels.radio, never()).setQuery(anyString());
@@ -112,7 +112,7 @@ public class SearchFragmentBehaviourTest {
     /** The search key of the keyboard submits the query. */
     @Test
     public void imeSearch_submitsQuery() {
-        try (FragmentScenario<SearchFragment> scenario = launch(SearchFragment.class)) {
+        try (FragmentScenario<SearchFragment> ignored = launch(SearchFragment.class)) {
             onView(withId(R.id.search_edit_text))
                     .perform(typeText("jazz"), pressImeActionButton());
 
@@ -122,7 +122,7 @@ public class SearchFragmentBehaviourTest {
     /** The enter key submits the query once. */
     @Test
     public void enterKey_submitsQuery() {
-        try (FragmentScenario<SearchFragment> scenario = launch(SearchFragment.class)) {
+        try (FragmentScenario<SearchFragment> ignored = launch(SearchFragment.class)) {
             onView(withId(R.id.search_edit_text))
                     .perform(typeText("jazz"), pressKey(KeyEvent.KEYCODE_ENTER));
 
@@ -163,7 +163,7 @@ public class SearchFragmentBehaviourTest {
     @Test
     public void resultTapped_selectsStation() {
         RadioStation station = station("Radio Uno");
-        try (FragmentScenario<SearchFragment> scenario = launch(SearchFragment.class)) {
+        try (FragmentScenario<SearchFragment> ignored = launch(SearchFragment.class)) {
             post(Collections.singletonList(station), loaded());
             await(() -> onView(withText("Radio Uno")).check(matches(isDisplayed())));
 

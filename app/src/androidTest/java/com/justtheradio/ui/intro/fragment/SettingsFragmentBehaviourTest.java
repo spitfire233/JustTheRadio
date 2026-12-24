@@ -40,7 +40,7 @@ public class SettingsFragmentBehaviourTest {
     /** The reconfigure button is visible with its label. */
     @Test
     public void showsReconfigureButton() {
-        try (FragmentScenario<SettingsFragment> scenario = launch(SettingsFragment.class)) {
+        try (FragmentScenario<SettingsFragment> ignored = launch(SettingsFragment.class)) {
             onView(withId(R.id.reconfiguring_button)).check(matches(isDisplayed()));
             onView(withText(R.string.reconfigure_application_button_string))
                     .check(matches(isDisplayed()));

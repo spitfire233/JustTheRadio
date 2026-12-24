@@ -56,7 +56,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeoutException;
 
-/** UI behaviour tests of {@link MainActivity}. */
+/** UI behavior tests of {@link MainActivity}. */
 @RunWith(AndroidJUnit4.class)
 public class MainActivityBehaviourTest {
     /** Replaces the ViewModels of the activity with test instances. */
@@ -89,14 +89,14 @@ public class MainActivityBehaviourTest {
     /** The player is hidden until a station is selected. */
     @Test
     public void noSelection_playerHidden() {
-        try (ActivityScenario<MainActivity> scenario = launch()) {
+        try (ActivityScenario<MainActivity> ignored = launch()) {
             onView(withId(R.id.player_view)).check(matches(withEffectiveVisibility(GONE)));
         }
     }
     /** Selecting a station shows the player with its name. */
     @Test
     public void selection_showsPlayer() {
-        try (ActivityScenario<MainActivity> scenario = launch()) {
+        try (ActivityScenario<MainActivity> ignored = launch()) {
             select(station("Radio Uno"));
 
             onView(withId(R.id.player_view)).check(matches(isDisplayed()));
@@ -125,7 +125,7 @@ public class MainActivityBehaviourTest {
     @Test
     public void heart_followsFavourites() {
         BaseRadioStation station = station("Radio Uno");
-        try (ActivityScenario<MainActivity> scenario = launch()) {
+        try (ActivityScenario<MainActivity> ignored = launch()) {
             select(station);
             onView(withId(R.id.favourite_button)).check(matches(isNotChecked()));
 
@@ -140,7 +140,7 @@ public class MainActivityBehaviourTest {
     @Test
     public void heartTapped_addsFavourite() {
         BaseRadioStation station = station("Radio Uno");
-        try (ActivityScenario<MainActivity> scenario = launch()) {
+        try (ActivityScenario<MainActivity> ignored = launch()) {
             select(station);
 
             onView(withId(R.id.favourite_button)).perform(click());
@@ -153,7 +153,7 @@ public class MainActivityBehaviourTest {
     public void heartTapped_removesFavourite() {
         BaseRadioStation station = station("Radio Uno");
         favouriteUUIDs.postValue(Collections.singleton(station.getUUID()));
-        try (ActivityScenario<MainActivity> scenario = launch()) {
+        try (ActivityScenario<MainActivity> ignored = launch()) {
             select(station);
             await(() -> onView(withId(R.id.favourite_button)).check(matches(isChecked())));
 
@@ -168,7 +168,7 @@ public class MainActivityBehaviourTest {
         String text = context
                 .getString(R.string.successfully_saved_radio_station, "Radio Uno");
         FavouriteStation station = favourite("Radio Uno");
-        try (ActivityScenario<MainActivity> scenario = launch()) {
+        try (ActivityScenario<MainActivity> ignored = launch()) {
             expectToast(text, () -> savingResult.postValue(new Result.Success<>(station)));
         }
     }
@@ -177,7 +177,7 @@ public class MainActivityBehaviourTest {
     public void removed_showsToast() throws TimeoutException {
         String text = context.getString(R.string.successfully_removed_radio_station, "Radio Uno");
         RadioStation station = station("Radio Uno");
-        try (ActivityScenario<MainActivity> scenario = launch()) {
+        try (ActivityScenario<MainActivity> ignored = launch()) {
             expectToast(text, () -> savingResult.postValue(new Result.Success<>(station)));
         }
     }
@@ -186,7 +186,7 @@ public class MainActivityBehaviourTest {
     public void savingFailed_showsToast() throws TimeoutException {
         String text = context.getString(R.string.error_while_modifying_station_saved_state)
                 + ":disk full";
-        try (ActivityScenario<MainActivity> scenario = launch()) {
+        try (ActivityScenario<MainActivity> ignored = launch()) {
             expectToast(text, () -> savingResult.postValue(new Result.Failure("disk full")));
         }
     }

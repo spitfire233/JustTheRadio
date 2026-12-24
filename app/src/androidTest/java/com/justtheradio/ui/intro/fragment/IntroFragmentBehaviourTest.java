@@ -35,7 +35,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-/** UI behaviour tests of {@link IntroFragment}. */
+/** UI behavior tests of {@link IntroFragment}. */
 @RunWith(AndroidJUnit4.class)
 public class IntroFragmentBehaviourTest {
     /**
@@ -55,7 +55,7 @@ public class IntroFragmentBehaviourTest {
     /** The logo, the link and both buttons are visible. */
     @Test
     public void showsContent() {
-        try (FragmentScenario<IntroFragment> scenario = launch(IntroFragment.class)) {
+        try (FragmentScenario<IntroFragment> ignored = launch(IntroFragment.class)) {
             onView(withId(R.id.imageView)).check(matches(isDisplayed()));
             onView(withId(R.id.hyperlink_textview)).check(matches(isDisplayed()));
             onView(withId(R.id.repositoryButton)).check(matches(isDisplayed()));
@@ -65,7 +65,7 @@ public class IntroFragmentBehaviourTest {
     /** The repository button opens the main repository. */
     @Test
     public void repositoryButton_opensRepository() {
-        try (FragmentScenario<IntroFragment> scenario = launch(IntroFragment.class)) {
+        try (FragmentScenario<IntroFragment> ignored = launch(IntroFragment.class)) {
             onView(withId(R.id.repositoryButton)).perform(click());
 
             intended(allOf(hasAction(Intent.ACTION_VIEW), hasData(Constants.MAIN_REPOSITORY)));
@@ -75,7 +75,7 @@ public class IntroFragmentBehaviourTest {
     /** The link in the text can be opened. */
     @Test
     public void hyperlink_opensWebPage() {
-        try (FragmentScenario<IntroFragment> scenario = launch(IntroFragment.class)) {
+        try (FragmentScenario<IntroFragment> ignored = launch(IntroFragment.class)) {
             onView(withId(R.id.hyperlink_textview))
                     .perform(openLink(any(String.class), any(Uri.class)));
 

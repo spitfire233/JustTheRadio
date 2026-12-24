@@ -52,14 +52,14 @@ public class FavouriteFragmentBehaviourTest {
     /** The progress indicator is shown until the favourites arrive. */
     @Test
     public void beforeData_showsProgress() {
-        try (FragmentScenario<FavouriteFragment> scenario = launch(FavouriteFragment.class)) {
+        try (FragmentScenario<FavouriteFragment> ignored = launch(FavouriteFragment.class)) {
             onView(withId(R.id.favourites_progress_indicator)).check(matches(isDisplayed()));
         }
     }
     /** Without favourites only the message is shown. */
     @Test
     public void noFavourites_showsMessage() {
-        try (FragmentScenario<FavouriteFragment> scenario = launch(FavouriteFragment.class)) {
+        try (FragmentScenario<FavouriteFragment> ignored = launch(FavouriteFragment.class)) {
             favourites.postValue(Collections.emptyList());
 
             await(() -> onView(withId(R.id.no_favourites_text_view))
@@ -73,7 +73,7 @@ public class FavouriteFragmentBehaviourTest {
     /** The favourites are listed with their names. */
     @Test
     public void favourites_areListed() {
-        try (FragmentScenario<FavouriteFragment> scenario = launch(FavouriteFragment.class)) {
+        try (FragmentScenario<FavouriteFragment> ignored = launch(FavouriteFragment.class)) {
             favourites.postValue(Arrays.asList(favourite("Radio Uno"), favourite("Radio Due")));
 
             await(() -> onView(withId(R.id.favourites_recycler_view)).check(hasItemCount(2)));
@@ -86,7 +86,7 @@ public class FavouriteFragmentBehaviourTest {
     /** Removing the last favourite brings back the message. */
     @Test
     public void lastFavouriteRemoved_showsMessage() {
-        try (FragmentScenario<FavouriteFragment> scenario = launch(FavouriteFragment.class)) {
+        try (FragmentScenario<FavouriteFragment> ignored = launch(FavouriteFragment.class)) {
             favourites.postValue(Collections.singletonList(favourite("Radio Uno")));
             await(() -> onView(withId(R.id.favourites_recycler_view)).check(hasItemCount(1)));
 
@@ -100,7 +100,7 @@ public class FavouriteFragmentBehaviourTest {
     @Test
     public void cardTapped_selectsStation() {
         FavouriteStation station = favourite("Radio Uno");
-        try (FragmentScenario<FavouriteFragment> scenario = launch(FavouriteFragment.class)) {
+        try (FragmentScenario<FavouriteFragment> ignored = launch(FavouriteFragment.class)) {
             favourites.postValue(Collections.singletonList(station));
             await(() -> onView(withText("Radio Uno")).check(matches(isDisplayed())));
 

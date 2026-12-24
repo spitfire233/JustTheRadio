@@ -76,7 +76,7 @@ public class ChooseCountryFragmentBehaviourTest {
     /** The progress indicator is shown while the codes are loading. */
     @Test
     public void whileLoading_showsProgress() {
-        try (FragmentScenario<ChooseCountryFragment> scenario =
+        try (FragmentScenario<ChooseCountryFragment> ignored =
                      launch(ChooseCountryFragment.class)) {
             onView(withId(R.id.country_loading_progress_indicator))
                     .check(matches(isDisplayed()));
@@ -87,7 +87,7 @@ public class ChooseCountryFragmentBehaviourTest {
     /** The loaded codes are listed and the progress indicator is hidden. */
     @Test
     public void codesLoaded_showsList() {
-        try (FragmentScenario<ChooseCountryFragment> scenario =
+        try (FragmentScenario<ChooseCountryFragment> ignored =
                      launch(ChooseCountryFragment.class)) {
             loadCodes();
 
