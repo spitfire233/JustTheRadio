@@ -158,7 +158,9 @@ jobs:
           name: JustTheRadio-release
 
       - name: Rename APK
-        run: mv app-release.apk "JustTheRadio v.${VERSION}.apk"
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mv app-release.apk "JustTheRadio v.${VERSION}.apk"
       
       - name: Create GitHub release
         env:
