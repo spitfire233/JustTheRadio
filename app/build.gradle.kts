@@ -34,8 +34,8 @@ android {
     }
 
     testOptions {
+        animationsDisabled = true
         unitTests {
-            animationsDisabled = true
             isReturnDefaultValues = true
             isIncludeAndroidResources = true
             all {
@@ -96,11 +96,16 @@ dependencies {
     ksp(libs.room.compiler)
     annotationProcessor(libs.glide.compiler)
     testImplementation(libs.junit)
-    testImplementation(libs.espresso.core)
-    testImplementation(libs.espresso.contrib)
+    testImplementation(libs.runner)
     testImplementation(libs.core.testing)
     testImplementation(libs.mockito.core)
     testImplementation(libs.robolectric)
     testImplementation(libs.core)
+    androidTestImplementation(libs.espresso.core)
+    androidTestImplementation(libs.espresso.contrib)
+    androidTestImplementation(libs.espresso.intents)
+    androidTestImplementation(libs.mockito.android)
+    androidTestImplementation(libs.fragment.testing)
+    debugImplementation(libs.fragment.testing.manifest)
     androidTestImplementation(libs.ext.junit)
 }
