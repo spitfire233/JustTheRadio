@@ -147,7 +147,7 @@ jobs:
   
   publish:
     name: Publish release
-    if: startsWith(github.ref, 'refs/tags/ver')
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -160,10 +160,10 @@ jobs:
 
       - name: Rename APK
         run: |
-          VERSION="${GITHUB_REF_NAME#ver}"
-          mv app-release.apk "JustTheRadio ${VERSION}.apk"
+          VERSION="${GITHUB_REF_NAME#v}"
+          mv app-release.apk "JustTheRadio v.${VERSION}.apk"
       
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" JustTheRadio ${VERSION}.apk --repo "$GITHUB_REPOSITORY" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" "JustTheRadio v.${VERSION}.apk" --repo "$GITHUB_REPOSITORY" --generate-notes
