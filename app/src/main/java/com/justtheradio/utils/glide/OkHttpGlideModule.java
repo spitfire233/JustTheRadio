@@ -53,13 +53,4 @@ public class OkHttpGlideModule extends AppGlideModule {
         registry.replace(GlideUrl.class, InputStream.class,
                 new OkHttpUrlLoader.Factory(client));
     }
-    /**
-     * Tells Glide whether it must also look for modules declared in the manifest.
-     *
-     * @return The default value of {@link AppGlideModule#isManifestParsingEnabled()}
-     */
-    @Override
-    public boolean isManifestParsingEnabled() {
-        return super.isManifestParsingEnabled();
-    }
 }
