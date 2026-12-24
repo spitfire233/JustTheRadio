@@ -114,9 +114,10 @@ public class RadioPagingSourceUnitTest {
     private LoadResult<Integer, RadioStation> load(Integer key, int loadSize) {
         PagingSource.LoadParams<Integer> params;
         if (key == null)
-            params = new PagingSource.LoadParams.Refresh<Integer>(null, loadSize, false);
+            params = new PagingSource.LoadParams
+                    .Refresh<>(null, loadSize, false);
         else
-            params = new PagingSource.LoadParams.Append<Integer>(key, loadSize, false);
+            params = new PagingSource.LoadParams.Append<>(key, loadSize, false);
         return source.loadSingle(params).blockingGet();
     }
 

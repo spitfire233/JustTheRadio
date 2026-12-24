@@ -103,7 +103,7 @@ public class FavouriteFragment extends Fragment {
         RadioCardAdapter radioCardAdapter = new RadioCardAdapter(
                 station -> playerViewModel.setRadioStation(station)
         );
-        // Set the recycler view layout manager and adpater
+        // Set the recycler view layout manager and adapter
         recyclerView.setLayoutManager(new GridLayoutManager(requireContext(), 2));
         recyclerView.setAdapter(radioCardAdapter);
         // Observe the favourite stations from the database and notify the adapter of every

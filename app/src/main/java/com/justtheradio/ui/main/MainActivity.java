@@ -113,7 +113,7 @@ public class MainActivity extends AppCompatActivity {
         connecting.addListener(() -> {
             if (future == connecting) {
                 try {
-                    // If we are connecting, wait for the connection and then setup the controller
+                    // If we are connecting, wait for the connection and then set up the controller
                     // with the player view
                     onConnected(connecting.get());
                 } catch (ExecutionException | InterruptedException e) {
@@ -173,7 +173,7 @@ public class MainActivity extends AppCompatActivity {
 
     /**
      * Loads the stream of the station in the player and starts playing it.
-     * The id of the media item is the UUID of the station, so that it can be recognised later.
+     * The id of the media item is the UUID of the station, so that it can be recognized later.
      *
      * @param station The station to play
      */

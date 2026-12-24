@@ -33,7 +33,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/** UI behaviour tests of {@link FavouriteFragment}. */
+/** UI behavior tests of {@link FavouriteFragment}. */
 @RunWith(AndroidJUnit4.class)
 public class FavouriteFragmentBehaviourTest {
     /** Replaces the ViewModels of the fragment's host activity with test instances. */
