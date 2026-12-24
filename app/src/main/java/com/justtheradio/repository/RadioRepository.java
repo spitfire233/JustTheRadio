@@ -5,8 +5,10 @@ import static com.justtheradio.utils.constant.RadioBrowserConstants.RADIO_BROWSE
 import static com.justtheradio.utils.constant.RadioBrowserConstants.RADIO_BROWSER_PAGING_LIMIT;
 import static com.justtheradio.utils.constant.RadioBrowserConstants.RADIO_BROWSER_PREFETCH_DISTANCE;
 
+import androidx.annotation.OptIn;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.paging.ExperimentalPagingApi;
 import androidx.paging.Pager;
 import androidx.paging.PagingConfig;
 import androidx.paging.PagingData;
@@ -110,6 +112,7 @@ public class RadioRepository implements RadioCallback {
      *
      * @return A {@link Flowable} emitting the {@link PagingData} to show in the list
      */
+    @OptIn(markerClass = ExperimentalPagingApi.class)
     public Flowable<PagingData<RadioStation>> getRadioStations() {
         // Create a pager object that coordinates the remote mediator and the local database
         Pager<Integer, RadioStation> pager = new Pager<>(
