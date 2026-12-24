@@ -78,7 +78,7 @@ room-paging = { module = "androidx.room:room-paging", version.ref = "room" }
 room-rxjava3 = { module = "androidx.room:room-rxjava3", version.ref = "room" }
 runner = { module = "androidx.test:runner", version.ref = "core" }
 fragment-testing = { group = "androidx.fragment", name = "fragment-testing", version.ref = "fragmentTesting" }
-mockito-android = { module = "org.mockito:mockito-android", version = "5.14.2" }
+mockito-android = { module = "org.mockito:mockito-android", version = "5.25.0" }
 fragment-testing-manifest = { module = "androidx.fragment:fragment-testing-manifest", version.ref = "fragment" }
 
 [plugins]
