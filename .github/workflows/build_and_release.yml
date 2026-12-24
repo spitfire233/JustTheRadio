@@ -2,7 +2,6 @@ name: Build and release APK
 
 on: 
   push:
-    branches: ["main"]
     tags: ["v*"]
 
 permissions:
@@ -160,8 +159,9 @@ jobs:
 
       - name: Rename APK
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          mv app-release.apk "JustTheRadio v.${VERSION}.apk"
+         VERSION="${GITHUB_REF_NAME#v}"
+         echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+         mv app-release.apk "JustTheRadio v.${VERSION}.apk"
       
       - name: Create GitHub release
         env:
